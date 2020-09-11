@@ -1,5 +1,5 @@
 import { Entity, model, property, hasMany, hasOne } from '@loopback/repository';
-import { EventTranslation } from '.';
+import { EventTranslation, EventTopic } from '.';
 import {EventTranslationProd} from './event-translation-prod.model';
 
 @model({
@@ -45,11 +45,32 @@ export class Event extends Entity {
   })
   category?: number;
 
+  @property({
+    type: 'date',
+    jsonSchema: { nullable: true },
+    postgresql: { columnName: 'start_date', dataType: 'timestamp without time zone', dataLength: null, dataPrecision: null, dataScale: null, nullable: 'YES' },
+  })
+  startDate?: string;
+
+  @property({
+    type: 'date',
+    jsonSchema: { nullable: true },
+    postgresql: { columnName: 'start_date', dataType: 'timestamp without time zone', dataLength: null, dataPrecision: null, dataScale: null, nullable: 'YES' },
+  })
+  endDate?: string;
+
   @hasMany(() => EventTranslation, { keyTo: 'id' })
   translations: EventTranslation[];
 
   @hasMany(() => EventTranslationProd, {keyTo: 'id'})
   translations_prod: EventTranslationProd[];
+
+  @hasMany(() => EventTopic, {keyTo: 'idEvent'})
+  eventTopics: EventTopic[];
+
+  @hasMany(() => EventTopic, {keyTo: 'idEvent'})
+  eventUserTypes: EventTopic[];
+
   // Define well-known properties here
 
   // Indexer property to allow additional data
