@@ -39,12 +39,12 @@ export class TenantController {
         'application/json': {
           schema: getModelSchemaRef(Tenant, {
             title: 'NewTenant',
-            exclude: ['umId'],
+            
           }),
         },
       },
     })
-    tenant: Omit<Tenant, 'umId'>,
+    tenant: Tenant,
   ): Promise<Tenant> {
     return this.tenantRepository.create(tenant);
   }
