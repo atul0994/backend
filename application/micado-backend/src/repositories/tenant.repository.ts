@@ -5,7 +5,7 @@ import {inject} from '@loopback/core';
 
 export class TenantRepository extends DefaultCrudRepository<
   Tenant,
-  typeof Tenant.prototype.umId,
+  typeof Tenant.prototype.id,
   TenantRelations
 > {
   constructor(
