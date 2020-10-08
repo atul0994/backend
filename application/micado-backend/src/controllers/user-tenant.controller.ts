@@ -17,7 +17,7 @@ import {
 } from '@loopback/rest';
 import {
   User,
-  Um_Tenant,
+  UmTenant,
 } from '../models';
 import {UserRepository} from '../repositories';
 
@@ -32,7 +32,7 @@ export class UserTenantController {
         description: 'User has one Tenant',
         content: {
           'application/json': {
-            schema: getModelSchemaRef(Um_Tenant),
+            schema: getModelSchemaRef(UmTenant),
           },
         },
       },
@@ -40,8 +40,8 @@ export class UserTenantController {
   })
   async get(
     @param.path.number('id') id: number,
-    @param.query.object('filter') filter?: Filter<Um_Tenant>,
-  ): Promise<Um_Tenant> {
+    @param.query.object('filter') filter?: Filter<UmTenant>,
+  ): Promise<UmTenant> {
     return this.userRepository.tenant(id).get(filter);
   }
 
@@ -49,7 +49,7 @@ export class UserTenantController {
     responses: {
       '200': {
         description: 'User model instance',
-        content: {'application/json': {schema: getModelSchemaRef(Um_Tenant)}},
+        content: {'application/json': {schema: getModelSchemaRef(UmTenant)}},
       },
     },
   })
@@ -58,15 +58,15 @@ export class UserTenantController {
     @requestBody({
       content: {
         'application/json': {
-          schema: getModelSchemaRef(Um_Tenant, {
+          schema: getModelSchemaRef(UmTenant, {
             title: 'NewTenantInUser',
             exclude: ['umId'],
             optional: ['umId']
           }),
         },
       },
-    }) tenant: Omit<Um_Tenant, 'umId'>,
-  ): Promise<Um_Tenant> {
+    }) tenant: Omit<UmTenant, 'umId'>,
+  ): Promise<UmTenant> {
     return this.userRepository.tenant(id).create(tenant);
   }
 
@@ -83,12 +83,12 @@ export class UserTenantController {
     @requestBody({
       content: {
         'application/json': {
-          schema: getModelSchemaRef(Um_Tenant, {partial: true}),
+          schema: getModelSchemaRef(UmTenant, {partial: true}),
         },
       },
     })
-    tenant: Partial<Um_Tenant>,
-    @param.query.object('where', getWhereSchemaFor(Um_Tenant)) where?: Where<Um_Tenant>,
+    tenant: Partial<UmTenant>,
+    @param.query.object('where', getWhereSchemaFor(UmTenant)) where?: Where<UmTenant>,
   ): Promise<Count> {
     return this.userRepository.tenant(id).patch(tenant, where);
   }
@@ -103,7 +103,7 @@ export class UserTenantController {
   })
   async delete(
     @param.path.number('id') id: number,
-    @param.query.object('where', getWhereSchemaFor(Um_Tenant)) where?: Where<Um_Tenant>,
+    @param.query.object('where', getWhereSchemaFor(UmTenant)) where?: Where<UmTenant>,
   ): Promise<Count> {
     return this.userRepository.tenant(id).delete(where);
   }
