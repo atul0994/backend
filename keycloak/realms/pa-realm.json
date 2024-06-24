@@ -408,7 +408,7 @@
     "firstName" : "PA",
     "lastName" : "Admin",
     "credentials" : [ {
-      "id" : "be025602-c161-4b2e-9375-9a420c609e48",
+      "id" : "99eaecfc-21dc-4b54-a1fb-bf352d13294d",
       "type" : "password",
       "userLabel" : "My password",
       "value" : "${MICADO_KC_REALM_ADMIN_PASSWORD}"
@@ -416,6 +416,9 @@
     "disableableCredentialTypes" : [ ],
     "requiredActions" : [ ],
     "realmRoles" : [ "uma_authorization", "default-roles-pa", "Application/micado_admin", "Application/micado_migrant_manager", "Application/micado_superadmin", "offline_access" ],
+    "clientRoles" : {
+      "realm-management" : [ "realm-admin" ]
+    },
     "notBefore" : 0,
     "groups" : [ ]
   } ],
@@ -561,7 +564,7 @@
     "description" : "",
     "rootUrl" : "https://${PA_HOSTNAME}",
     "adminUrl" : "https://${PA_HOSTNAME}/*",
-    "baseUrl" : "",
+    "baseUrl" : "https://${PA_HOSTNAME}/*",
     "surrogateAuthRequired" : false,
     "enabled" : true,
     "alwaysDisplayInConsole" : false,
@@ -576,13 +579,13 @@
     "implicitFlowEnabled" : false,
     "directAccessGrantsEnabled" : true,
     "serviceAccountsEnabled" : false,
-    "publicClient" : false,
+    "publicClient" : true,
     "frontchannelLogout" : false,
     "protocol" : "openid-connect",
     "attributes" : {
       "saml.multivalued.roles" : "false",
       "saml.force.post.binding" : "false",
-      "post.logout.redirect.uris" : "+",
+      "post.logout.redirect.uris" : "http://${PA_HOSTNAME}/*##https://${PA_HOSTNAME}/*",
       "oauth2.device.authorization.grant.enabled" : "false",
       "backchannel.logout.revoke.offline.tokens" : "false",
       "saml.server.signature.keyinfo.ext" : "false",
@@ -602,8 +605,10 @@
       "saml.artifact.binding" : "false",
       "saml_force_name_id_format" : "false",
       "tls.client.certificate.bound.access.tokens" : "false",
+      "acr.loa.map" : "{}",
       "saml.authnstatement" : "false",
       "display.on.consent.screen" : "false",
+      "token.response.type.bearer.lower-case" : "false",
       "saml.onetimeuse.condition" : "false"
     },
     "authenticationFlowBindingOverrides" : { },
@@ -1228,7 +1233,7 @@
       "subType" : "authenticated",
       "subComponents" : { },
       "config" : {
-        "allowed-protocol-mapper-types" : [ "oidc-sha256-pairwise-sub-mapper", "saml-role-list-mapper", "oidc-usermodel-attribute-mapper", "saml-user-attribute-mapper", "oidc-full-name-mapper", "oidc-usermodel-property-mapper", "saml-user-property-mapper", "oidc-address-mapper" ]
+        "allowed-protocol-mapper-types" : [ "saml-user-attribute-mapper", "saml-role-list-mapper", "oidc-full-name-mapper", "oidc-usermodel-property-mapper", "saml-user-property-mapper", "oidc-address-mapper", "oidc-sha256-pairwise-sub-mapper", "oidc-usermodel-attribute-mapper" ]
       }
     }, {
       "id" : "70d70659-e766-4eb0-ac50-d02aa480845f",
@@ -1244,7 +1249,7 @@
       "subType" : "anonymous",
       "subComponents" : { },
       "config" : {
-        "allowed-protocol-mapper-types" : [ "saml-role-list-mapper", "oidc-sha256-pairwise-sub-mapper", "saml-user-property-mapper", "oidc-usermodel-attribute-mapper", "oidc-usermodel-property-mapper", "oidc-address-mapper", "saml-user-attribute-mapper", "oidc-full-name-mapper" ]
+        "allowed-protocol-mapper-types" : [ "saml-role-list-mapper", "oidc-usermodel-attribute-mapper", "oidc-address-mapper", "saml-user-property-mapper", "oidc-sha256-pairwise-sub-mapper", "oidc-usermodel-property-mapper", "saml-user-attribute-mapper", "oidc-full-name-mapper" ]
       }
     }, {
       "id" : "61b450c5-6452-41f5-aaa5-f2357e7ff6df",
